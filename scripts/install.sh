@@ -50,9 +50,9 @@ if [ ! -f /etc/bxf-sandbox.env ]; then
   install -m 600 -o root -g root "$SRC/deploy/bxf-sandbox.env.example" /etc/bxf-sandbox.env
   KEY=$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')
   sed -i "s#^SANDBOX_SECRET_KEY=.*#SANDBOX_SECRET_KEY=$KEY#" /etc/bxf-sandbox.env
-  BREVO=$(sudo -u "$APP_USER" bash -c 'source ~/.bf-secrets >/dev/null 2>&1; printf %s "${BREVO_API_KEY:-}"')
+  BREVO=$(sudo -u "$APP_USER" bash -c 'source ~/.ai-secrets >/dev/null 2>&1; printf %s "${BREVO_API_KEY:-}"')
   [ -n "$BREVO" ] && sed -i "s#^SANDBOX_BREVO_KEY=.*#SANDBOX_BREVO_KEY=$BREVO#" /etc/bxf-sandbox.env
-  echo "created; secret key generated; Brevo key copied from ~/.bf-secrets: $([ -n "$BREVO" ] && echo yes || echo NO)"
+  echo "created; secret key generated; Brevo key copied from ~/.ai-secrets: $([ -n "$BREVO" ] && echo yes || echo NO)"
   echo "Now set SANDBOX_MAIL_FROM, SANDBOX_SUPPORT_TO and SANDBOX_CONTACT_EMAIL in /etc/bxf-sandbox.env, then re-run."
   exit 0
 fi
