@@ -1,0 +1,38 @@
+# /etc/systemd/system/bxf-sandbox-app.service   (§24.29, §24.30, §26.6)
+[Unit]
+Description=BellexFire AI Sandbox app (Flask via gunicorn)
+After=network.target ollama.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/bxf-sandbox/app
+Environment="PYTHONPATH=/var/www/bxf-sandbox/app"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+EnvironmentFile=/etc/bxf-sandbox.env
+RuntimeDirectory=bxf-sandbox
+RuntimeDirectoryMode=0750
+StateDirectory=bxf-sandbox
+StateDirectoryMode=0700
+LogsDirectory=bxf-sandbox
+# gthread workers: a long streamed answer holds a thread, not a whole worker
+ExecStart=/var/www/bxf-sandbox/.venv/bin/gunicorn \
+    --workers 2 --worker-class gthread --threads 8 --timeout 620 --graceful-timeout 300 --no-control-socket \
+    --bind unix:/run/bxf-sandbox/app.sock \
+    --umask 007 \
+    --access-logfile /var/log/bxf-sandbox/app-access.log \
+    --error-logfile /var/log/bxf-sandbox/app-error.log \
+    --access-logformat '%(t)s "%(m)s %(U)s" %(s)s %(b)s %(L)s' \
+    wsgi:app
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+MemoryMax=400M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}{{ title or "AI Sandbox" }}{% endblock %} | BellexFire.ai</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/orbitron-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/brand.css?v={{ v }}">
+  <link rel="stylesheet" href="/assets/css/layout.css?v={{ v }}">
+  <link rel="stylesheet" href="/assets/css/components.css?v={{ v }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}page{% endblock %}">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BellexFire.ai home">
+      <img class="brand-logo" src="/assets/img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="brand-name">BellexFire<span class="brand-ai">.ai</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Account">
+      {% if user %}
+        <a class="nav-ws" href="/app">Workspace</a>
+        {% if role == "operator" %}<a href="/internal/people">People</a>{% endif %}
+        <a href="/app/settings">Settings</a>
+        <form method="post" action="/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link" type="submit">Sign out</button></form>
+      {% else %}
+        <a href="/login">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="/signup">Try the demo</a>
+      {% endif %}
+    </nav>
+  </header>
+  {% block main %}
+  <main class="container narrow">
+    {% for cat, msg in messages %}<p class="flash flash-{{ cat }}" role="status">{{ msg }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "_footer.html" %}
+  {% endblock %}
+</body>
+</html>

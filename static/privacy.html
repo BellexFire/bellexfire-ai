@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | BellexFire.ai</title>
+  <meta name="description" content="A private AI workspace for nonprofits. Draft, summarize and ask questions of your own documents, with the source shown under each answer.">
+  <link rel="canonical" href="https://<YOUR_DOMAIN>/privacy.html">
+  <meta property="og:title" content="BellexFire.ai: private AI for nonprofits">
+  <meta property="og:description" content="A private AI workspace. What you type never leaves the sandbox and is not used to train a model.">
+  <meta property="og:url" content="https://<YOUR_DOMAIN>/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/orbitron-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/brand.css?v=20261214o">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=20261214o">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261214o">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BellexFire.ai home">
+      <img class="brand-logo" src="/assets/img/logo-mark.svg" alt="" width="64" height="64">
+      <span class="brand-name">BellexFire<span class="brand-ai">.ai</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-section" href="/#how">How it works</a>
+      <a href="/login">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup">Try the demo</a>
+    </nav>
+  </header>
+  <main class="container narrow"><h1>Privacy</h1>
+<p class="muted">Last updated December 14, 2026</p>
+<p>BellexFire.ai is run by BellexFire in Waco, Texas. This page covers BellexFire.ai, including the demo and any pilot workspace we set up for a nonprofit.</p>
+<h2>Where your data lives</h2>
+<p>BellexFire.ai runs on a server we rent from DigitalOcean in San Francisco. The AI models are Qwen3 1.7B and Granite 3.3 2B, open-source models that run on that same server. Your documents and conversations are stored there too, in one database. Nothing is sent anywhere else to produce an answer.</p>
+<p>We back up the workspace every night. Backups stay with the same hosting company. Traffic to the site passes through Cloudflare's network on its way to the server, and sign-in emails are sent through Brevo, which sees your email address.</p>
+<h2>What we keep</h2>
+<ul><li>Your email address and the name you give, so you can sign in.</li>
+<li>Your conversations, so you can come back to them. You can delete any conversation, and export everything at any time from Settings.</li>
+<li>Passkey public keys, if you make one. The private key never leaves your device.</li>
+<li>Documents an administrator uploads, as text, for document answers.</li>
+<li>A short log of sign-ins and account changes for security. Rate limits use a scrambled, daily-changing code, never your raw IP address.</li></ul>
+<h2>What we never do</h2>
+<ul><li>Send your prompts or files to OpenAI, Google, Anthropic or any other AI company. They stay in the sandbox.</li>
+<li>Use your data to train a model.</li>
+<li>Sell or share your data, or show ads.</li></ul>
+<h2>Email</h2>
+<p>Sign-in links are sent through Brevo, our email provider. Brevo sees your email address and the email itself, never your conversations.</p>
+<h2>Cookies</h2>
+<p>One cookie keeps you signed in. There are no tracking or advertising cookies in the workspace.</p>
+<h2>Questions or deletion</h2>
+<p><a href="mailto:__CONTACT_EMAIL__">Email us</a> and we will delete your account and data.</p>
+</main>
+  <footer class="site-footer">
+    <div class="footer-col">
+      <img class="footer-logo brand-logo" src="/assets/img/logo-mark.svg" alt="BellexFire" width="96" height="96">
+      <p>BellexFire.ai is a project of BellexFire Agency, Waco, Texas.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Product</h2>
+      <a href="/signup">Try the demo</a><a href="/login">Sign in</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+    </div>
+    <div class="footer-col">
+      <h2>BellexFire</h2>
+      <a href="https://bellexfire.com">bellexfire.com</a><a href="mailto:__CONTACT_EMAIL__">Email us</a>
+    </div>
+    <p class="footer-legal">© 2026 BellexFire.</p>
+  </footer>
+</body>
+</html>

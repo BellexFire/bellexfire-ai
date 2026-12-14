@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /internal
+Disallow: /link/
+Sitemap: https://<YOUR_DOMAIN>/sitemap.xml

@@ -1,0 +1,9 @@
+# BellexFire.ai
+
+> A private AI workspace for nonprofits by BellexFire (Waco, Texas). Prompts and documents never leave the sandbox and are not used for training. Email-link and passkey sign-in, chat, and cited answers from an organization's own documents.
+
+## Pages
+- [Home](https://<YOUR_DOMAIN>/)
+- [Try the demo](https://<YOUR_DOMAIN>/signup)
+- [Privacy](https://<YOUR_DOMAIN>/privacy.html)
+- [Terms](https://<YOUR_DOMAIN>/terms.html)

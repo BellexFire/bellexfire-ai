@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BellexFire">
+  <defs><linearGradient id="f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a855f7"/><stop offset=".55" stop-color="#ff2bd6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+  <rect width="64" height="64" fill="#0a0418"/>
+  <path d="M33 7c2 9-6 13-6 21 0 4 2 7 5 8-1-5 3-8 5-12 5 6 9 12 9 19 0 9-7 14-14 14S18 52 18 43c0-11 9-17 10-26 2 2 3 4 3 6 2-5 3-11 2-16z" fill="url(#f)"/>
+  <path d="M32 57c-5 0-8-3-8-8 0-5 4-8 6-12 1 4 4 5 5 9 1-2 1-4 1-6 3 3 4 6 4 9 0 5-3 8-8 8z" fill="#f0eaf8" opacity=".9"/>
+</svg>

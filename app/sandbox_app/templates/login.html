@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<h1>Sign in</h1>
+<section class="card form">
+  <h2>On a device you've used before</h2>
+  <button class="btn btn-primary" type="button" id="passkey-login" data-csrf="{{ csrf_token() }}">Sign in with a passkey</button>
+  <p class="muted" id="passkey-msg" role="status"></p>
+</section>
+<form class="card form" method="post" action="/login">
+  <h2>Or get a sign-in link by email</h2>
+  <input type="hidden" name="ft" value="{{ ft }}">
+  <label>Email <input name="email" type="email" required autocomplete="email webauthn" maxlength="254"></label>
+  <label class="hp" aria-hidden="true">Leave this empty <input name="hp_extra" tabindex="-1" autocomplete="off"></label>
+  <button class="btn btn-primary" type="submit">Email me a link</button>
+  <p class="muted">New here? <a href="/signup">Try the demo</a>. There is no password.</p>
+</form>
+<script src="/assets/js/passkey.js?v={{ v }}" defer></script>
+{% endblock %}

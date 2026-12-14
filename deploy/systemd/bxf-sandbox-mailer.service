@@ -1,0 +1,11 @@
+[Unit]
+Description=BellexFire AI Sandbox mailer (retries queued sign-in emails)
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/bxf-sandbox/app
+Environment="PYTHONPATH=/var/www/bxf-sandbox/app"
+EnvironmentFile=/etc/bxf-sandbox.env
+ExecStart=/var/www/bxf-sandbox/.venv/bin/python -m sandbox_app.mailer

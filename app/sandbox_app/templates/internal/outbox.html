@@ -1,0 +1,13 @@
+{% extends "_base.html" %}
+{% block title %}Outbox{% endblock %}
+{% block main %}
+<main class="container">
+<h1>Outbox (last 100)</h1>
+<p class="muted">Sign-in links are removed from stored copies after sending.</p>
+<table class="table">
+  <thead><tr><th>To</th><th>Kind</th><th>Subject</th><th>Queued</th><th>Sent</th><th>Tries</th><th>Error</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>{{ r.to_email }}</td><td>{{ r.kind }}</td><td>{{ r.subject }}</td>
+    <td>{{ when(r.created_at) }}</td><td>{{ when(r.sent_at) }}</td><td>{{ r.tries }}</td><td>{{ r.error }}</td></tr>{% endfor %}</tbody>
+</table>
+</main>
+{% endblock %}

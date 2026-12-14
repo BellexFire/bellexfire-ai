@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<form class="card form" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="do" value="names">
+  <h2>Your name</h2>
+  <div class="two-col">
+    <label>First name <input name="first_name" value="{{ user.first_name or '' }}" autocomplete="given-name" maxlength="60"></label>
+    <label>Last name <input name="last_name" value="{{ user.last_name or '' }}" autocomplete="family-name" maxlength="60"></label>
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+<form class="card form" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="do" value="email">
+  <h2>Email</h2><p class="muted">Now: {{ user.email }}</p>
+  <label>New email <input name="new_email" type="email" autocomplete="email" maxlength="254"></label>
+  <button class="btn btn-primary" type="submit">Send a confirmation link</button>
+</form>
+<section class="card form"><h2>Passkeys</h2>
+  {% if keys %}<ul class="plain">{% for k in keys %}<li>{{ k.device }}
+    <form class="inline" method="post" action="/app/passkey/remove"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="passkey_id" value="{{ k.id }}"><button class="btn btn-sm" type="submit">Remove</button></form></li>{% endfor %}</ul>
+  {% else %}<p class="muted">None yet.</p>{% endif %}
+  <p><a href="/app/passkey">Add a passkey</a></p>
+</section>
+<form class="card form" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="do" value="everywhere">
+  <h2>Sign out everywhere</h2><p class="muted">Ends every session on every device, including this one.</p>
+  <button class="btn btn-sm" type="submit">Sign out everywhere</button>
+</form>
+<p><a href="/app/export">Export your data (JSON)</a> · <a href="/app/export?format=csv">activity as CSV</a></p>
+{% endblock %}

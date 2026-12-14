@@ -1,0 +1,49 @@
+{% extends "_base.html" %}
+{% block title %}Workspace{% endblock %}
+{% block head %}<meta name="csrf" content="{{ csrf_token() }}"><link rel="stylesheet" href="/assets/css/app.css?v={{ v }}">{% endblock %}
+{% block body_class %}workspace{% endblock %}
+{% block main %}
+<div class="ws" data-can-edit="{{ 'yes' if can_edit_docs else 'no' }}">
+  <aside class="ws-side">
+    <button id="new-chat" class="btn btn-primary">+ New chat</button>
+    <nav id="conv-list" aria-label="Your conversations"></nav>
+    <button id="open-docs" class="link">Document library</button>
+    <button id="open-about" class="link">About this demo</button>
+  </aside>
+  <section class="ws-chat">
+    <div class="ws-bar">
+      <label>Model <select id="model"></select></label>
+      <label class="check"><input type="checkbox" id="use-docs"> Answer from the documents</label>
+      <span id="model-about" class="muted small"></span>
+    </div>
+    {% if pending %}<p class="flash" role="status">Thanks for signing up. Your account is waiting for approval, and you'll get an email when you can start chatting.</p>{% endif %}
+    <div id="messages" class="ws-messages" aria-live="polite"></div>
+    <form id="chat-form" class="ws-composer">
+      <textarea id="input" rows="2" maxlength="8000" placeholder="Type a message. Enter sends, Shift+Enter adds a line." required></textarea>
+      <button type="submit" id="send" class="btn btn-primary">Send</button>
+    </form>
+  </section>
+</div>
+<dialog id="docs-dialog">
+  <h2>Document library</h2>
+  <p class="muted">These files are searched when <em>Answer from the documents</em> is on. They stay in the sandbox.</p>
+  <form id="upload-form" hidden>
+    <input type="file" id="upload-file" accept=".pdf,.txt,.md,.csv" required>
+    <button type="submit" class="btn btn-primary btn-sm">Upload</button>
+    <span id="upload-status" class="muted small" role="status"></span>
+  </form>
+  <ul id="doc-list" class="plain"></ul>
+  <button class="btn btn-sm close">Close</button>
+</dialog>
+<dialog id="about-dialog">
+  <h2>About this demo</h2>
+  <ul>
+    <li>Nothing you type is sent to OpenAI, Google or any other AI company, and nothing is used to train a model.</li>
+    <li>Answers can be wrong. Check important facts, and check document answers against the sources shown.</li>
+  </ul>
+  <h3>Models in this demo</h3>
+  <ul id="about-models" class="plain"></ul>
+  <button class="btn btn-sm close">Close</button>
+</dialog>
+<script src="/assets/js/chat.js?v={{ v }}{{ v }}" defer></script>
+{% endblock %}

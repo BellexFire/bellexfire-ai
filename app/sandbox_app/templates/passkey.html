@@ -1,0 +1,10 @@
+{% extends "_base.html" %}
+{% block title %}Passkeys{% endblock %}
+{% block content %}
+<h1>Sign in faster next time</h1>
+<p class="lede">A passkey lets this phone or computer sign you in with your fingerprint, face or screen lock. The private key never leaves your device.</p>
+<button class="btn btn-primary" type="button" id="passkey-make" data-csrf="{{ csrf_token() }}">Make a passkey for this device</button>
+<p class="muted" id="passkey-msg" role="status"></p>
+<p><a href="/app">Skip for now</a></p>
+<script src="/assets/js/passkey.js?v={{ v }}" defer></script>
+{% endblock %}

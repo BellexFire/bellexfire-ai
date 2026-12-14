@@ -1,0 +1,30 @@
+.btn { display: inline-block; font: 600 1rem var(--font-body); border-radius: var(--radius); padding: .6rem 1.1rem;
+  border: 1px solid var(--bxf-border); background: var(--bxf-bg-card); color: var(--bxf-text); cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--bxf-magenta); border-color: var(--bxf-magenta); color: var(--bxf-base); }
+.btn-primary:hover { color: var(--bxf-base); box-shadow: 0 0 18px rgba(255, 43, 214, .55); }
+.btn-sm { padding: .3rem .7rem; font-size: .88rem; }
+.btn:disabled { opacity: .55; cursor: wait; }
+button.link { background: none; border: 0; padding: 0; font: inherit; color: var(--bxf-text-dim); cursor: pointer; text-align: left; }
+button.link:hover { color: var(--bxf-magenta); }
+form.inline { display: inline; }
+.card { background: var(--bxf-bg-card); border: 1px solid var(--bxf-border); border-radius: 12px; padding: 22px; margin: 0 0 18px; transition: border-color .2s; }
+.card:hover { border-color: var(--bxf-violet); }
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-weight: 500; }
+input, select, textarea { font: inherit; color: var(--bxf-text); background: #12062a; border: 1px solid var(--bxf-border);
+  border-radius: var(--radius); padding: .55rem .7rem; width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--bxf-magenta); outline: none; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.flash { padding: .7rem 1rem; border-radius: var(--radius); border: 1px solid var(--bxf-border); }
+.flash-ok { border-color: var(--bxf-cyan); }
+.flash-bad, .error { color: #ff9ad8; }
+ul.plain { list-style: none; padding: 0; display: grid; gap: 6px; }
+ul.plain li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: .5rem .7rem;
+  border: 1px solid var(--bxf-border); border-radius: var(--radius); }
+.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.table th, .table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--bxf-border); vertical-align: top; }
+.tag { font-size: .75rem; border: 1px solid var(--bxf-violet); border-radius: 999px; padding: 0 .45rem; color: var(--bxf-violet); }
+dialog { background: #12062a; color: var(--bxf-text); border: 1px solid var(--bxf-violet); border-radius: 14px; width: min(640px, 94vw); padding: 24px; }
+dialog::backdrop { background: rgba(5, 2, 12, .7); }

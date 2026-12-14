@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% block title %}Try the demo{% endblock %}
+{% block content %}
+<h1>Try the BellexFire AI Sandbox</h1>
+<p class="lede">Enter your email and we'll send a link to open the workspace. There is no password, and it's free.</p>
+<form class="card form" method="post" action="/signup">
+  <input type="hidden" name="ft" value="{{ ft }}">
+  <div class="two-col">
+    <label>First name <input name="first_name" required autocomplete="given-name" maxlength="60" value="{{ request.form.get('first_name', '') }}"></label>
+    <label>Last name <input name="last_name" required autocomplete="family-name" maxlength="60" value="{{ request.form.get('last_name', '') }}"></label>
+  </div>
+  <label>Website (optional) <input name="website" type="text" autocomplete="url" maxlength="200" value="{{ request.form.get('website', '') }}"></label>
+  <label>Email <input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+  <label class="hp" aria-hidden="true">Leave this empty <input name="hp_extra" tabindex="-1" autocomplete="off"></label>
+  <button class="btn btn-primary" type="submit">Email me a link</button>
+  <p class="muted small">The demo is shared by everyone who tries it, so each person gets {{ config.DAILY_MESSAGES if config else 40 }} messages a day. What you type never leaves the sandbox and is not used to train a model. <a href="/privacy.html">Privacy</a>.</p>
+</form>
+<p class="muted">Already have an account? <a href="/login">Sign in</a>.</p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "_base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="lede">{{ lead }}</p>
+{% if more %}<p class="muted">{{ more }}</p>{% endif %}
+{% if again %}<p><a class="btn btn-primary" href="{{ again }}">{{ again_text or "Try again" }}</a></p>{% endif %}
+{% endblock %}

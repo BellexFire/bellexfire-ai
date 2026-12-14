@@ -1,0 +1,6 @@
+[Unit]
+Description=Nightly backup of the AI Sandbox database (DigitalOcean only)
+
+[Service]
+Type=oneshot
+ExecStart=/var/www/bxf-sandbox/scripts/backup_db.sh

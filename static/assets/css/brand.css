@@ -1,0 +1,23 @@
+/* BellexFire brand tokens (spec §1). Fonts are self-hosted woff2 (SIL Open Font License, see /assets/fonts). */
+@font-face { font-family: "Orbitron"; src: url("/assets/fonts/orbitron-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("/assets/fonts/orbitron-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Orbitron"; src: url("/assets/fonts/orbitron-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --bxf-base:       #0a0418;
+  --bxf-magenta:    #ff2bd6;
+  --bxf-violet:     #a855f7;
+  --bxf-cyan:       #22d3ee;
+  --bxf-text:       #f0eaf8;
+  --bxf-text-dim:   #c4b5d4;
+  --bxf-text-muted: #9a88b4;   /* §1 muted #7a6894 lifted for 4.5:1 contrast on the base */
+  --bxf-bg-card:    rgba(18, 6, 42, 0.7);
+  --bxf-border:     #2a1060;
+  --bxf-border-hot: #ff2bd6;
+  --font-display: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --header-h: 64px;
+}

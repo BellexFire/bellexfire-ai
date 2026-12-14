@@ -1,0 +1,8 @@
+{% extends "_base.html" %}
+{% block title %}Continue{% endblock %}
+{% block content %}
+<h1>{{ "Confirm your email" if purpose == "verify" else ("Confirm your new email" if purpose == "email" else "Sign in to the AI Sandbox") }}</h1>
+<p class="lede">Press the button to continue. (This step stops email scanners from using up your link.)</p>
+<form method="post"><input type="hidden" name="ft" value="{{ ft }}">
+  <button class="btn btn-primary" type="submit">Continue</button></form>
+{% endblock %}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "qwen3:1.7b",
+    "name": "Qwen3 1.7B",
+    "maker": "Alibaba",
+    "license": "Apache 2.0",
+    "about": "Usually the quicker one. Check facts against the sources.",
+    "think": false
+  },
+  {
+    "id": "granite3.3:2b",
+    "name": "Granite 3.3 2B",
+    "maker": "IBM",
+    "license": "Apache 2.0",
+    "about": "Another option to compare. Check facts against the sources."
+  },
+  {
+    "id": "ministral-3:3b",
+    "name": "Ministral 3 3B",
+    "maker": "Mistral AI",
+    "license": "Apache 2.0",
+    "about": "Another option to compare. Check facts against the sources."
+  },
+  {
+    "id": "gemma4:e2b",
+    "name": "Gemma 4 E2B",
+    "maker": "Google",
+    "license": "Apache 2.0",
+    "about": "Another option to compare. Check facts against the sources."
+  },
+  {
+    "id": "gpt-oss:20b",
+    "name": "gpt-oss 20B",
+    "maker": "OpenAI",
+    "license": "Apache 2.0",
+    "about": "Another option to compare. Check facts against the sources."
+  },
+  {
+    "id": "qwen3:30b-a3b",
+    "name": "Qwen3 30B-A3B",
+    "maker": "Alibaba",
+    "license": "Apache 2.0",
+    "about": "Another option to compare. Check facts against the sources.",
+    "think": false
+  }
+]

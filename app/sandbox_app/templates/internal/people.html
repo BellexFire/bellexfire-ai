@@ -1,0 +1,32 @@
+{% extends "_base.html" %}
+{% block title %}People{% endblock %}
+{% block main %}
+<main class="container">
+{% for cat, msg in messages %}<p class="flash flash-{{ cat }}" role="status">{{ msg }}</p>{% endfor %}
+<h1>People ({{ rows|length }})</h1>
+<p><a href="/internal/outbox">Outbox</a></p>
+<form class="card form inline-switch" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="manual_approval" value="{{ 'off' if manual else 'on' }}">
+  <p><strong>Manual approval is {{ "ON" if manual else "OFF" }}.</strong>
+  {% if manual %}New accounts wait until you press Approve, and you get an email for each one.{% else %}New accounts are approved when they sign up. The daily message limit still applies.{% endif %}</p>
+  <button class="btn {{ 'btn-sm' if manual else 'btn-primary btn-sm' }}" type="submit">{{ "Turn manual approval off" if manual else "Turn manual approval on" }}</button>
+</form>
+<table class="table">
+  <thead><tr><th>Email</th><th>Name</th><th>Joined</th><th>Confirmed</th><th>Last sign-in</th><th>Messages</th><th>Approval</th><th>Status</th></tr></thead>
+  <tbody>{% for r in rows %}<tr>
+    <td>{{ r.email }}{% if r.role %} <span class="tag">{{ r.role }}</span>{% endif %}</td>
+    <td>{{ (r.first_name or '') ~ ' ' ~ (r.last_name or '') }}{% if r.website %}<br><span class="muted small">{{ r.website }}</span>{% endif %}</td>
+    <td>{{ when(r.created_at) }}</td><td>{{ "yes" if r.email_verified_at else "no" }}</td>
+    <td>{{ when(r.last_login_at) }}</td><td>{{ r.asked }}</td>
+    <td>{% if r.role or r.approved_at %}{{ "approved" if r.approved_at else "—" }}{% elif r.status == "active" %}<form class="inline" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="user_id" value="{{ r.id }}"><input type="hidden" name="approve" value="1">
+      <button class="btn btn-primary btn-sm" type="submit">Approve</button></form>{% else %}not approved{% endif %}</td>
+    <td>{% if not r.role %}<form class="inline" method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input type="hidden" name="user_id" value="{{ r.id }}">
+      <input type="hidden" name="status" value="{{ 'disabled' if r.status == 'active' else 'active' }}">
+      <button class="btn btn-sm" type="submit">{{ "Disable" if r.status == "active" else "Enable" }}</button></form>{% else %}{{ r.status }}{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table>
+</main>
+{% endblock %}
