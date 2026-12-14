@@ -14,4 +14,4 @@ The BellexFire.ai prototype runs on a rented server with 4 CPU cores, 8 GB of me
 
 ## Maintainer
 
-Julie Pyle, BellexFire Agency, Waco, Texas. Contact: bellexfire at bellexfireagency.com
+Julie Pyle, BellexFire Agency, Waco, Texas. Contact: bellexfire@bellexfireagency.com
